@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1', // Indigo 500
+                        secondary: '#8b5cf6', // Violet 500
+                        dark: '#1e293b',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fondo animado moderno */
+        .bg-animated {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Efecto Cristal */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Spinner */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { border-top-color: #6366f1; animation: spin 1s linear infinite; }
+    </style>
+</head>
+<body class="bg-animated min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
+
+    <div class="glass-card w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-slide-up relative">
+        
+        <!-- Decoración superior -->
+        <div class="h-2 bg-gradient-to-r from-primary via-secondary to-pink-500"></div>
+
+        <!-- Encabezado con Logo -->
+        <div class="pt-8 pb-4 text-center px-6">
+            <!-- TU LOGO AQUÍ: Cambia el src por la URL de tu logo -->
+            <!-- CAMBIO: Fondo degradado de Naranja a Azul para resaltar logo blanco -->
+            <div class="mx-auto w-24 h-24 bg-gradient-to-br from-orange-400 to-blue-600 rounded-full shadow-lg flex items-center justify-center mb-4 border-4 border-white overflow-hidden relative group">
+                <!-- Ejemplo con logo genérico. Reemplaza src="URL" -->
+                <img src="https://jhonservice.com/wp-content/uploads/elementor/thumbs/LOGO-JHON-05-scaled-e1739219946468-r1bfbi76aybjz1yvu0nz28kavum5g9p53skcwcjy80.webp" 
+                     alt="Logo Empresa" 
+                     class="w-16 h-16 object-contain group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
+            </div>
+            
+            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                Servicios Realizados
+            </h2>
+            <p class="text-slate-500 text-sm mt-1">Completa el formulario para empezar</p>
+        </div>
+
+        <!-- Formulario -->
+        <form id="serviceForm" class="p-8 pt-2 space-y-5">
+            
+            <!-- Campo: Nombres -->
+            <div class="group">
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 group-focus-within:text-primary transition-colors">Cliente</label>
+                <div class="flex items-center bg-slate-50 border-2 border-slate-100 rounded-xl focus-within:border-primary focus-within:bg-white focus-within:shadow-lg focus-within:shadow-primary/10 transition-all duration-300">
+                    <span class="pl-4 text-slate-400 group-focus-within:text-primary transition-colors"><i class="fas fa-user"></i></span>
+                    <input type="text" name="nombre" required placeholder="Nombre Completo" 
+                        class="w-full p-3.5 outline-none bg-transparent rounded-xl text-slate-700 font-medium placeholder-slate-300">
+                </div>
+            </div>
+
+            <!-- Campo: Dirección -->
+            <div class="group">
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 group-focus-within:text-secondary transition-colors">Ubicación</label>
+                <div class="flex items-center bg-slate-50 border-2 border-slate-100 rounded-xl focus-within:border-secondary focus-within:bg-white focus-within:shadow-lg focus-within:shadow-secondary/10 transition-all duration-300">
+                    <span class="pl-4 text-slate-400 group-focus-within:text-secondary transition-colors"><i class="fas fa-map-pin"></i></span>
+                    <input type="text" name="direccion" required placeholder="Dirección exacta" 
+                        class="w-full p-3.5 outline-none bg-transparent rounded-xl text-slate-700 font-medium placeholder-slate-300">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Campo: Servicio -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1">Servicio</label>
+                    <div class="relative">
+                        <select name="servicio" class="w-full p-3.5 border-2 border-slate-100 bg-slate-50 rounded-xl focus:border-primary focus:bg-white focus:shadow-md outline-none text-slate-700 font-medium appearance-none cursor-pointer transition-all">
+                            <option value="Reparación">🛠️ Reparación</option>
+                            <option value="Mantenimiento">🧹 Mantenimiento</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-slate-400">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campo: Fecha -->
+                <div class="group">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1">Fecha</label>
+                    <input type="date" name="fecha" required 
+                        class="w-full p-3.5 border-2 border-slate-100 bg-slate-50 rounded-xl focus:border-secondary focus:bg-white focus:shadow-md outline-none text-slate-700 font-medium transition-all">
+                </div>
+            </div>
+
+            <!-- Campo: WhatsApp -->
+            <div class="group">
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 group-focus-within:text-green-500 transition-colors">WhatsApp</label>
+                <div class="flex items-center bg-slate-50 border-2 border-slate-100 rounded-xl focus-within:border-green-500 focus-within:bg-white focus-within:shadow-lg focus-within:shadow-green-500/10 transition-all duration-300">
+                    <span class="pl-4 text-slate-400 group-focus-within:text-green-500 transition-colors"><i class="fab fa-whatsapp text-xl"></i></span>
+                    <input type="tel" name="whatsapp" required placeholder="999 999 999" pattern="[0-9]*"
+                        class="w-full p-3.5 outline-none bg-transparent rounded-xl text-slate-700 font-medium placeholder-slate-300">
+                </div>
+            </div>
+
+            <!-- Campo: Enviar Alerta (Switch Moderno) -->
+            <div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-slate-700">Notificaciones</span>
+                        <span class="text-xs text-slate-400">Enviar recordatorio por mensaje</span>
+                    </div>
+                </div>
+                
+                <!-- Toggle Switch Personalizado -->
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" name="alerta_checkbox" id="alertaToggle" class="sr-only peer" checked onchange="updateRadioValue()">
+                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-secondary"></div>
+                    <!-- Inputs ocultos reales para enviar 'Si' o 'No' -->
+                    <input type="radio" name="alerta" value="Si" id="radioSi" class="hidden" checked>
+                    <input type="radio" name="alerta" value="No" id="radioNo" class="hidden">
+                </label>
+            </div>
+
+            <!-- Botón de Envío -->
+            <button type="submit" id="submitBtn" class="w-full relative overflow-hidden group bg-gradient-to-r from-primary to-secondary hover:from-indigo-600 hover:to-violet-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/30 transition-all transform hover:-translate-y-1 active:scale-95">
+                <div class="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -translate-x-full skew-x-12"></div>
+                <span class="relative flex items-center justify-center gap-2">
+                    Registrar Ahora <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </button>
+
+        </form>
+        
+        <!-- Mensaje de Estado (Overlay Moderno) -->
+        <div id="statusMessage" class="hidden absolute inset-0 bg-white/95 flex-col items-center justify-center text-center p-8 backdrop-blur-md animate-fade-in z-20">
+            <div id="loadingIcon" class="relative w-20 h-20 mb-6">
+                <div class="absolute top-0 left-0 w-full h-full border-4 border-slate-100 rounded-full"></div>
+                <div class="absolute top-0 left-0 w-full h-full border-4 border-t-primary border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+            </div>
+            
+            <div id="successIcon" class="hidden mb-6">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto animate-bounce">
+                    <i class="fas fa-check text-4xl text-green-500"></i>
+                </div>
+            </div>
+
+            <h3 id="statusTitle" class="text-2xl font-bold text-slate-800">Procesando...</h3>
+            <p id="statusDesc" class="text-slate-500 mt-2">Estamos conectando con el servidor seguro</p>
+            
+            <button id="resetBtn" class="hidden mt-8 px-8 py-3 bg-slate-800 text-white font-semibold rounded-xl hover:bg-slate-700 transition-colors shadow-lg" onclick="resetForm()">
+                Nuevo Registro
+            </button>
+        </div>
+    </div>
+
+    <!-- Firma sutil -->
+    <div class="fixed bottom-4 text-white/60 text-xs font-light">
+        Powered by Google Sheets & Web App
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN
+        // ==========================================
+        // ⚠️ IMPORTANTE: REEMPLAZA ESTO CON TU URL DE GOOGLE APPS SCRIPT
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAaIknPNcKP-raInEIGGbn2YNIam_i938cL5mmZ8GAh-aAdq24mivaVLpAfqU2JBlR/exec"; 
+        // ==========================================
+
+        const form = document.getElementById('serviceForm');
+        const statusMsg = document.getElementById('statusMessage');
+        const loadingIcon = document.getElementById('loadingIcon');
+        const successIcon = document.getElementById('successIcon');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusDesc = document.getElementById('statusDesc');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Lógica para el Toggle Switch bonito
+        function updateRadioValue() {
+            const toggle = document.getElementById('alertaToggle');
+            if(toggle.checked) {
+                document.getElementById('radioSi').checked = true;
+            } else {
+                document.getElementById('radioNo').checked = true;
+            }
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (GOOGLE_SCRIPT_URL === "URL_DE_TU_SCRIPT_AQUI" || GOOGLE_SCRIPT_URL.length < 10) {
+                alert("⚠️ Error: Falta la URL del Script.");
+                return;
+            }
+
+            statusMsg.classList.remove('hidden');
+            statusMsg.classList.add('flex');
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            // Eliminamos el campo checkbox auxiliar para no ensuciar los datos
+            delete data.alerta_checkbox; 
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+            })
+            .then(response => response.json())
+            .then(result => {
+                loadingIcon.classList.add('hidden');
+                successIcon.classList.remove('hidden');
+                statusTitle.innerText = "¡Listo!";
+                statusDesc.innerText = "Información guardada correctamente.";
+                resetBtn.classList.remove('hidden');
+                form.reset();
+                // Resetear toggle visualmente
+                document.getElementById('alertaToggle').checked = true;
+                updateRadioValue();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loadingIcon.classList.add('hidden');
+                statusTitle.innerText = "Algo salió mal";
+                statusTitle.classList.add('text-red-500');
+                statusDesc.innerText = "No se pudo guardar. Intenta de nuevo.";
+                resetBtn.classList.remove('hidden');
+                resetBtn.innerText = "Reintentar";
+                resetBtn.onclick = () => {
+                    statusMsg.classList.add('hidden');
+                    statusMsg.classList.remove('flex');
+                    loadingIcon.classList.remove('hidden');
+                    successIcon.classList.add('hidden');
+                    statusTitle.classList.remove('text-red-500');
+                    statusTitle.innerText = "Procesando...";
+                };
+            });
+        });
+
+        function resetForm() {
+            statusMsg.classList.add('hidden');
+            statusMsg.classList.remove('flex');
+            loadingIcon.classList.remove('hidden');
+            successIcon.classList.add('hidden');
+            resetBtn.classList.add('hidden');
+            statusTitle.innerText = "Procesando...";
+            statusDesc.innerText = "Estamos conectando con el servidor seguro";
+        }
+    </script>
+</body>
+</html>
